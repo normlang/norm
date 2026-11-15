@@ -37,6 +37,8 @@ enum Normspace {
         #[arg(required = true)]
         name: String,
     },
+    /// Normspace list
+    List,
 }
 
 #[derive(Subcommand, Debug)]
@@ -91,6 +93,9 @@ impl Application {
             Commands::Normspace { command } => match command {
                 Normspace::Add { name } => {
                     normspace::Normspace::add(&name)?;
+                }
+                Normspace::List => {
+                    normspace::Normspace::list()?;
                 }
             },
 
