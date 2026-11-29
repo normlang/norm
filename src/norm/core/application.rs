@@ -1,5 +1,8 @@
 use clap::{Args, Parser, Subcommand};
-use normlib::file::{normspace, project, workspace};
+use normlib::{
+    core::Id16,
+    file::{normspace, project, workspace},
+};
 
 #[derive(Parser, Debug)]
 #[command(about = "Command-line interface (CLI) for managing Norm code", version, long_about = None)]
@@ -39,6 +42,12 @@ enum Normspace {
     },
     /// Normspace list
     List,
+    /// Remove normspace
+    Remove {
+        /// Normspace id
+        #[arg(required = true)]
+        id: u16,
+    },
 }
 
 #[derive(Subcommand, Debug)]
@@ -97,6 +106,7 @@ impl Application {
                 Normspace::List => {
                     normspace::Normspace::list()?;
                 }
+                Normspace::Remove { id } => normspace::Normspace::remove(Id16::new(id))?,
             },
 
             Commands::Workspace { command } => match command {
