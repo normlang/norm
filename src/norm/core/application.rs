@@ -5,7 +5,7 @@ use normlib::{
 };
 
 #[derive(Parser, Debug)]
-#[command(about = "Command-line interface (CLI) for managing Norm code", version, long_about = None)]
+#[command(about, version)]
 struct Cli {
     #[command(subcommand)]
     command: Commands,
